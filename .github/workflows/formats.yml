@@ -8,6 +8,7 @@ permissions:
 jobs:
   ci:
     runs-on: ubuntu-latest
+    container: ghcr.io/shipfastlabs/pun:0.4-php8.5
 
     name: Formats P8.5 - ubuntu-latest
 
@@ -15,37 +16,14 @@ jobs:
 
     - name: Checkout
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-    - name: Setup PHP
-      uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
       with:
-        php-version: 8.5
-        extensions: dom, mbstring, zip
-        coverage: pcov
+        persist-credentials: false
 
-    - name: Get Composer cache directory
-      id: composer-cache
-      shell: bash
-      run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
+    - name: Install dependencies
+      run: pun install --no-interaction
 
-    - name: Cache dependencies
-      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-      with:
-        path: ${{ steps.composer-cache.outputs.dir }}
-        key: dependencies-php-8.5-os-ubuntu-latest-composer-${{ hashFiles('composer.json') }}
-        restore-keys: dependencies-php-8.5-os-ubuntu-latest-composer-
-
-    - name: Install Composer dependencies
-      run: composer update --prefer-stable --no-interaction --prefer-dist
-
-    - name: Coding Style Checks
-      run: composer test:lint
-
-    - name: Type Checks
-      run: composer test:types
+    - name: Format, lint and type checks
+      run: pun check
 
     - name: Type Coverage Checks
-      run: composer test:type-coverage
-
-    - name: Refactor Checks
-      run: composer test:refactor
+      run: vendor/bin/pest --type-coverage --min=100
