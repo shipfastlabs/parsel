@@ -28,7 +28,7 @@
     "require-dev": {
         "pestphp/pest": "^5.0.0",
         "pestphp/pest-plugin-type-coverage": "^5.0.0",
-        "shipfastlabs/pun": "^0.4.9",
+        "shipfastlabs/pun": "^0.4.10",
         "symfony/var-dumper": "^8.0.8"
     },
     "autoload": {
