@@ -26,4 +26,4 @@ jobs:
       run: pun check
 
     - name: Type Coverage Checks
-      run: vendor/bin/pest --type-coverage --min=100
+      run: php -d memory_limit=-1 vendor/bin/pest --type-coverage --min=100
