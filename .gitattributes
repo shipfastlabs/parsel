@@ -8,10 +8,8 @@
 .gitattributes     export-ignore
 .gitignore         export-ignore
 peck.json          export-ignore
-pint.json          export-ignore
-phpstan.neon.dist  export-ignore
 phpunit.xml.dist   export-ignore
-rector.php         export-ignore
+pun.toml           export-ignore
 CHANGELOG.md       export-ignore
 CONTRIBUTING.md    export-ignore
 README.md          export-ignore

@@ -26,11 +26,9 @@
         "symfony/process": "^7.4 || ^8.0"
     },
     "require-dev": {
-        "laravel/pint": "^1.29.1",
         "pestphp/pest": "^5.0.0",
         "pestphp/pest-plugin-type-coverage": "^5.0.0",
-        "phpstan/phpstan": "^2.1.54",
-        "rector/rector": "^2.4.2",
+        "shipfastlabs/pun": "^0.4.10",
         "symfony/var-dumper": "^8.0.8"
     },
     "autoload": {
@@ -58,21 +56,12 @@
         }
     },
     "scripts": {
-        "lint": [
-            "pint --parallel",
-            "rector"
-        ],
+        "lint": "pun check --fix",
         "test:type-coverage": "pest --type-coverage --min=100",
-        "test:lint": [
-            "pint --parallel --test",
-            "rector --dry-run"
-        ],
+        "test:lint": "pun check",
         "test:unit": "pest --parallel --coverage --exactly=100 --exclude-group=integration",
-        "test:types": "phpstan",
-        "test:refactor": "rector --dry-run",
         "test": [
             "@test:lint",
-            "@test:types",
             "@test:unit"
         ]
     }
