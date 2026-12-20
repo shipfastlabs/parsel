@@ -31,7 +31,7 @@ final readonly class LiteParseDriver implements Driver, LazyPageDriver, Screensh
 {
     private const array OPTION_KEYS = [
         'pages', 'max_pages', 'ocr', 'ocr_language', 'ocr_server_url', 'tessdata_path', 'workers', 'dpi',
-        'preserve_small_text', 'password', 'image_mode', 'image_directory', 'links',
+        'preserve_small_text', 'keep_clipped_text', 'password', 'image_mode', 'image_directory', 'links',
         'keep_headers_and_footers', 'ocr_server_headers', 'continue_on_page_error', 'config', 'binary', 'extra',
         'screenshot_extra',
         'extract_blocks', 'extract_annotations', 'extract_form_fields', 'extract_structure_tree',
@@ -304,6 +304,10 @@ final readonly class LiteParseDriver implements Driver, LazyPageDriver, Screensh
 
         if (($options['preserve_small_text'] ?? false) === true) {
             $command[] = '--preserve-small-text';
+        }
+
+        if (($options['keep_clipped_text'] ?? false) === true) {
+            $command[] = '--keep-clipped-text';
         }
 
         if ($format === OutputFormat::Markdown) {

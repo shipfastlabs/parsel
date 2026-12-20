@@ -12,7 +12,7 @@ it('builds liteparse options fluently', function (): void {
     $options = LiteParseOptions::make()
         ->page(1)->pages(2, '4-5')->pageRange(7, 8)
         ->maxPages(20)->ocr()->withOcr('eng', '/tess', 'http://ocr', 4)
-        ->withDpi(200)->preserveSmallText()->withPassword('pw')
+        ->withDpi(200)->preserveSmallText()->keepClippedText()->withPassword('pw')
         ->withImages(ImageMode::Placeholder, '/images')->withoutLinks()->keepHeadersAndFooters()
         ->withBinary('/lit')->option('future')->screenshotOption('shot', 2);
 
@@ -23,6 +23,7 @@ it('builds liteparse options fluently', function (): void {
             'ocr' => true,
             'ocr_language' => 'eng',
             'dpi' => 200,
+            'keep_clipped_text' => true,
             'image_mode' => 'placeholder',
             'binary' => '/lit',
             'extra' => ['future' => true],
@@ -31,13 +32,14 @@ it('builds liteparse options fluently', function (): void {
 });
 
 it('builds disabled liteparse options without an extra bucket', function (): void {
-    $options = LiteParseOptions::make()->withoutOcr()->withoutImages()->links(false)->preserveSmallText(false);
+    $options = LiteParseOptions::make()->withoutOcr()->withoutImages()->links(false)->preserveSmallText(false)->keepClippedText(false);
 
     expect($options->toArray())->toMatchArray([
         'ocr' => false,
         'image_mode' => 'off',
         'links' => false,
         'preserve_small_text' => false,
+        'keep_clipped_text' => false,
     ])->not->toHaveKey('extra')->not->toHaveKey('screenshot_extra');
 });
 
