@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `LiteParseOptions::keepClippedText()` and the `keep_clipped_text` array option, which pass LiteParse's `--keep-clipped-text` flag.
+
 ## [1.0.0]
 
 ### Added

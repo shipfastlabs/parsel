@@ -120,6 +120,13 @@ final class LiteParseOptions implements ProviderOptions
         return $this;
     }
 
+    public function keepClippedText(bool $keep = true): self
+    {
+        $this->options['keep_clipped_text'] = $keep;
+
+        return $this;
+    }
+
     public function withPassword(string $password): self
     {
         $this->options['password'] = $password;

@@ -121,6 +121,14 @@ it('renders at a custom dpi while preserving small text', function (): void {
     expect($text)->toContain('UNITED STATES');
 })->group('integration');
 
+it('keeps clipped text with the real binary', function (): void {
+    $text = Parsel::file(demoPdf())
+        ->withProviderOptions(LiteParseOptions::make()->page(1)->withoutOcr()->keepClippedText())
+        ->text();
+
+    expect($text)->toContain('UNITED STATES');
+})->group('integration');
+
 it('passes a password to the real binary', function (): void {
     $text = Parsel::file(demoPdf())
         ->withProviderOptions(LiteParseOptions::make()->page(1)->withoutOcr()->withPassword('unused'))

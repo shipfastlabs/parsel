@@ -511,3 +511,34 @@ it('reports a file given as the screenshot destination as a missing directory', 
 
     Parsel::file(fixture('sample.pdf'))->screenshots(fixture('sample.pdf'));
 })->throws(FilesystemException::class, 'directory');
+
+it('keeps clipped text when asked', function (string $method, string $format): void {
+    $fake = new FakeProcessRunner(["--format {$format}" => $format === 'json' ? fixtureContents('liteparse-output.json') : 'ok']);
+
+    fakeParse($fake)->withProviderOptions(LiteParseOptions::make()->keepClippedText())->{$method}();
+
+    expect($fake->recordedCommands()[0])->toContain('--keep-clipped-text');
+})->with([
+    'text' => ['text', 'text'],
+    'markdown' => ['markdown', 'markdown'],
+    'json' => ['parse', 'json'],
+]);
+
+it('drops clipped text by default and when disabled', function (): void {
+    $default = new FakeProcessRunner(['--format text' => 'ok']);
+    $disabled = new FakeProcessRunner(['--format text' => 'ok']);
+
+    fakeParse($default)->withProviderOptions(LiteParseOptions::make())->text();
+    fakeParse($disabled)->withProviderOptions(LiteParseOptions::make()->keepClippedText()->keepClippedText(false))->text();
+
+    expect($default->recordedCommands()[0])->not->toContain('--keep-clipped-text')
+        ->and($disabled->recordedCommands()[0])->not->toContain('--keep-clipped-text');
+});
+
+it('accepts the keep_clipped_text array option', function (): void {
+    $fake = new FakeProcessRunner(['--format text' => 'ok']);
+
+    fakeParse($fake)->withProviderOptions(['keep_clipped_text' => true])->text();
+
+    expect($fake->recordedCommands()[0])->toContain('--keep-clipped-text');
+});

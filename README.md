@@ -238,10 +238,11 @@ LiteParseOptions::make()->extractBlocks()->extractFormFields();
 
 #### Other Options
 
-You may skip damaged pages, load a LiteParse config file, or pass any CLI flag that Parsel does not cover yet. The `option` method applies to parsing, while `screenshotOption` applies to screenshots:
+You may keep text that clipping regions would hide, such as overflow from fixed-height table cells, skip damaged pages, load a LiteParse config file, or pass any CLI flag that Parsel does not cover yet. The `option` method applies to parsing, while `screenshotOption` applies to screenshots:
 
 ```php
 LiteParseOptions::make()
+    ->keepClippedText()
     ->continueOnPageError()
     ->withConfig('/path/to/liteparse.json')
     ->option('new-flag', 42)
